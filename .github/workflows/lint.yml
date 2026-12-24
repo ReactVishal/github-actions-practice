@@ -1,0 +1,33 @@
+#What is the goal of your workflow
+#Goal: Whenever someone changes the python code,
+#the linter will check if the syntax, format,indentation (Linting) is correct or not
+#whenever someone changes python file workflow should run automatically
+#Whenever someone pushes code in this Respository then only it should run
+#In which file it should be pushed and then only it should run?
+#What jobs should run?
+#We need runner where this job should run
+#Code should be first cloned into the ephermal container/ runner 
+#You will use Github Actions for code clone
+#To clone code into a Github Actions, you should use the official actions/checkout action
+#To use a python linter, you install a linting tool via your terminal
+#Ruff is an incredibly fast linter written in Rust that can automatically fix many of your code errors instantly
+name: Auto Linter
+
+on:
+  push:
+    paths: "*.py"
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    # this step will automatically clone the code of the current branch into the runner
+    steps:
+      - name: Checkout/Clone the code
+        uses: actions/checkout@v7
+      # this step will install the linting tool
+      - name: Install Linter
+        run: pip install ruff
+        
+        
+        
+    
