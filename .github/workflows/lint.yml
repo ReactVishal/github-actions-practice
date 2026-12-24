@@ -11,6 +11,7 @@
 #To clone code into a Github Actions, you should use the official actions/checkout action
 #To use a python linter, you install a linting tool via your terminal
 #Ruff is an incredibly fast linter written in Rust that can automatically fix many of your code errors instantly
+#A day in life of a DevOps Engineer is automating the manual task using automation tools 
 name: Auto Linter
 
 on:
@@ -27,6 +28,9 @@ jobs:
       # this step will install the linting tool
       - name: Install Linter
         run: pip install ruff
+      # this step will run the linter
+      - name: Check the files for linting
+        run: ruff check .
         
         
         
