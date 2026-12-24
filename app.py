@@ -1,5 +1,4 @@
 #This code is from https://github.com/ReactVishal/github-actions-practice.git
-# Flask App
 from flask import Flask, render_template
 app = Flask(__name__)
 
